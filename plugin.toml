@@ -1,0 +1,49 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-loc-photos"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Library of Congress photos subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-loc-photos"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "loc.photo/list",
+  "loc.photo/get",
+  "loc.photo/schema",
+  "health/check",
+]
+subject_kinds = ["loc.photo"]
+
+[[env]]
+key = "LOC_QUERY"
+description = "Optional Library of Congress photo search query. Defaults to baseball."
+required = false
+
+[[env]]
+key = "LOC_FORMAT"
+description = "Optional Library of Congress search format path. Defaults to photos."
+required = false
+
+[[env]]
+key = "LOC_API_URL"
+description = "Optional Library of Congress API base URL. Defaults to https://www.loc.gov."
+required = false
+
+[[env]]
+key = "LOC_LOCAL_QUERY"
+description = "Optional local text query applied to photos after fetch."
+required = false
+
+[[env]]
+key = "LOC_LIMIT"
+description = "Optional maximum photo count from 1 to 100. Defaults to 25."
+required = false
